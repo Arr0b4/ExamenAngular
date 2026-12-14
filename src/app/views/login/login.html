@@ -1,0 +1,25 @@
+<h2>Login</h2>
+
+<form #loginForm="ngForm" (ngSubmit)="loginForm.valid && submit()">
+  <p>
+    <label for="name">Usuario</label>
+    <input id="name" name="name" type="text" [(ngModel)]="user.name" required #name="ngModel">
+    @if (name.touched && name.invalid) {
+      <span>El usuario es obligatorio.</span>
+    }
+  </p>
+
+  <p>
+    <label for="password">Contraseña</label>
+    <input id="password" name="password" type="password"
+      [(ngModel)]="user.password" required minlength="6" #password="ngModel">
+    @if (password.touched && password.hasError('required')) {
+      <span>La contraseña es obligatoria.</span>
+    }
+    @if (password.touched && password.hasError('minlength')) {
+      <span>La contraseña debe tener al menos 6 caracteres.</span>
+    }
+  </p>
+
+  <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+</form>

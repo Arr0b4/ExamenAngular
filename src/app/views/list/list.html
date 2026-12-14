@@ -1,0 +1,10 @@
+<div id="list">
+  <h3>Listado de entradas a la web:</h3>
+
+  @for (entreeAqui of entryList; track entreeAqui.title) {
+    <app-entree
+      [entreeItem]="entreeAqui"
+      (click)="showTitle(entreeAqui.title)">
+    </app-entree>
+  }
+</div>

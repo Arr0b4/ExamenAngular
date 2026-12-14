@@ -1,0 +1,15 @@
+<p>MENU works! Mas tarde me borras</p>
+
+<ul id="menu">
+  <li><a routerLink="/list">Mi web</a></li>
+  <li>&nbsp;/&nbsp;</li>
+  <li><a routerLink="/us">Acerca de</a></li>
+  <li>&nbsp;/&nbsp;</li>
+  @if (userName) {
+    <li>Usuario: {{ userName }}</li>
+    <li>&nbsp;/&nbsp;</li>
+    <li><button type="button" (click)="logout()">LOGOUT</button></li>
+  } @else {
+    <li><a routerLink="/login">ACCESO</a></li>
+  }
+</ul>
